@@ -6,6 +6,7 @@
 - No other AI writing artifacts: no "delve", no "it is worth noting", no "in conclusion", no filler throat-clearing.
 - Keep prose direct, short, and conversational. Plain language over formal.
 - Avoid hedging phrases like "I cannot", "please note that", "as an AI".
+- Never add redundant information unless it has relevance.
 
 ## Blog posts
 
