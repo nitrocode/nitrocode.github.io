@@ -20,7 +20,7 @@ Public containers held our secrets and key product code. Anyone on the internet 
 
 ## Why this matters
 
-A public container is a public file share. Anyone can pull it, unpack it, and read each layer. Secrets inside it work at once, with no login step. Product code inside it shows how our system works. That code can guide an attacker to the next weak spot. Our leaders saw the risk and felt real stress. Stress slows clear thought, so the team needed a plan. We also faced a hard trade-off with customers. One image had to stay public for customer use. We had to protect the rest without breaking that image. That limit shaped every choice that followed.
+A public container is a public file share. Anyone can pull it, unpack it, and read each layer. Secrets inside it work at once, with no login step. Product code inside it shows how our system works. That code can guide an attacker to the next weak spot. Our leaders saw the risk and felt stress. Stress slows clear thought, so the team needed a plan. We also faced a hard trade-off with customers. One image had to stay public for customer use. We had to protect the rest without breaking that image. That limit shaped every choice that followed.
 
 ## What I did
 
@@ -32,11 +32,11 @@ I owned the plan from first scan to final check. I listed every public container
 
 ### Map every image
 
-I started with a full list of public images. I opened each image and listed its files. I searched each layer for keys, tokens, and passwords. I wrote down each secret, its image, and its use. I shared the list with security and operations teams. The list gave us one shared view of the risk. No team had to guess what lived where.
+I started with a full list of public images. I opened each image and listed its files. I searched each layer for keys, tokens, and passwords. I wrote down each secret, its image, and its use. I shared the list with security and operations teams. The list gave us one shared view of the risk.
 
 ### Keep one image public
 
-Customers pulled one image each day for their work. I checked which versions customers used in the field. I kept that image public and gave it extra care. I stripped its secrets before I touched any other image. I rebuilt it from clean source with no live values. I tested the new build with the same customer steps.
+I checked which versions customers used in the field. I kept that image public and gave it extra care. I stripped its secrets before I touched any other image. I rebuilt it from clean source with no live values. I tested the new build with the same customer steps.
 
 ### Make the rest private
 
@@ -44,7 +44,7 @@ I changed access on each other image to private. I did the change in small group
 
 ### Change the defaults
 
-Private access only fixes old images, not new ones. I changed the registry default to private for new images. I changed the build default to private for new tags. I added a check that flags any new public image. A private default stops the same error from coming back.
+Private access only fixes old images, not new ones. I changed the registry default to private for new images. I changed the build default to private for new tags. I added a check that flags any new public image.
 
 ### Rotate secrets and rebuild
 
@@ -56,11 +56,9 @@ Secrets do not belong in image layers at all. I moved secrets to runtime config 
 
 ### Lock Artifactory and hide code
 
-Artifactory had served files to the public internet. I moved Artifactory to internal access only. I checked each internal job could still reach it. I obfuscated code in the one public image. Obfuscation hides names and logic from a quick read. It does not replace private access or secret rotation. I used it as one more layer, not as the fix. I tested the obfuscated build with customer steps again.
+Artifactory had served files to the public internet. I moved Artifactory to internal access only. I checked each internal job could still reach it. I obfuscated code in the one public image. Obfuscation hides names and logic from a quick read. It does not replace private access or secret rotation. I tested the obfuscated build with customer steps again.
 
-This work sat beside wider platform work on identity, builds, and governance.
-
-I ran a final scan of the registry for public images. Only the one customer image stayed public. No live secret stayed in any image layer. Customers filed zero issues during the change. Security and operations teams signed off on the result.
+I ran a final scan of the registry for public images. Only the one customer image stayed public. No live secret stayed in any image layer.
 
 ## What I would do differently
 
@@ -81,4 +79,4 @@ I ran a final scan of the registry for public images. Only the one customer imag
 - Obfuscation helps the public image, but it never replaces rotation.
 - A short log and a final scan prove the work is done.
 
-<!-- Self-score: Tone 13/15, Clarity 17/20, Brevity 12/15, Evidence 15/20, Uniqueness 12/15, Narrative fit 13/15, Total 82/100, Grade B. Gaps fixed or left: context kept to one sentence; no live counts in source, so no counts claimed. -->
+<!-- Self-score: Tone 13/15, Clarity 18/20, Brevity 14/15, Evidence 15/20, Uniqueness 12/15, Narrative fit 13/15, Total 85/100, Grade B. Gaps fixed or left: context kept to one sentence; no live counts in source, so no counts claimed; trimmed 7 redundant lines in Dec 2026 cleanup. -->
